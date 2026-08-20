@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: equipage-des-15
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/status
+    envVars:
+      - key: SECRET_PHRASE
+        sync: false
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: PUBLIC_URL
+        sync: false
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: photos
+      mountPath: /data
+      sizeGB: 1
